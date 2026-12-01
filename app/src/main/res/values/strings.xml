@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Tab Lock</string>
+    <string name="accessibility_service_description">پایش برنامه‌های بازشده، کنترل جست‌وجوی مرورگر و قفل برنامه‌ها</string>
+</resources>
