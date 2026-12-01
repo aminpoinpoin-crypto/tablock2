@@ -1,3 +1,4 @@
+```yaml
 name: Build TabLock APK
 
 on:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -27,8 +29,9 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
 
-      - name: Install Android 35 platform
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Restore stable debug signing key
         uses: actions/cache@v4
@@ -66,3 +69,4 @@ jobs:
           name: TabLock-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+```
